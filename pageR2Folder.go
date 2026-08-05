@@ -20,6 +20,7 @@ const (
 	PageR2FolderEvent
 	PageR2FolderLoi
 	PageR2FolderLocation
+	PageR2FolderMarket
 )
 
 var AllPageR2Folder = []PageR2Folder{
@@ -33,6 +34,7 @@ var AllPageR2Folder = []PageR2Folder{
 	PageR2FolderEvent,
 	PageR2FolderLoi,
 	PageR2FolderLocation,
+	PageR2FolderMarket,
 }
 
 func (f PageR2Folder) IsValid() bool {
@@ -46,7 +48,8 @@ func (f PageR2Folder) IsValid() bool {
 		PageR2FolderArena,
 		PageR2FolderEvent,
 		PageR2FolderLoi,
-		PageR2FolderLocation:
+		PageR2FolderLocation,
+		PageR2FolderMarket:
 		return true
 	}
 	return false
@@ -63,6 +66,7 @@ var pageR2FolderToString = map[PageR2Folder]string{
 	PageR2FolderEvent:       "event",
 	PageR2FolderLoi:         "loi",
 	PageR2FolderLocation:    "location",
+	PageR2FolderMarket:      "market",
 }
 
 var pageR2FolderFromString = map[string]PageR2Folder{
@@ -76,6 +80,7 @@ var pageR2FolderFromString = map[string]PageR2Folder{
 	"event":       PageR2FolderEvent,
 	"loi":         PageR2FolderLoi,
 	"location":    PageR2FolderLocation,
+	"market":      PageR2FolderMarket,
 }
 
 func (f PageR2Folder) String() string {

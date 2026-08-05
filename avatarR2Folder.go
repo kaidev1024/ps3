@@ -17,6 +17,7 @@ const (
 	AvatarR2FolderLeaderboard
 	AvatarR2FolderArena
 	AvatarR2FolderEvent
+	AvatarR2FolderMarket
 )
 
 var AllAvatarR2Folder = []AvatarR2Folder{
@@ -27,6 +28,7 @@ var AllAvatarR2Folder = []AvatarR2Folder{
 	AvatarR2FolderLeaderboard,
 	AvatarR2FolderArena,
 	AvatarR2FolderEvent,
+	AvatarR2FolderMarket,
 }
 
 func (f AvatarR2Folder) IsValid() bool {
@@ -37,7 +39,8 @@ func (f AvatarR2Folder) IsValid() bool {
 		AvatarR2FolderTeam,
 		AvatarR2FolderLeaderboard,
 		AvatarR2FolderArena,
-		AvatarR2FolderEvent:
+		AvatarR2FolderEvent,
+		AvatarR2FolderMarket:
 		return true
 	}
 	return false
@@ -51,6 +54,7 @@ var avatarR2FolderToString = map[AvatarR2Folder]string{
 	AvatarR2FolderLeaderboard: "leaderboard",
 	AvatarR2FolderArena:       "arena",
 	AvatarR2FolderEvent:       "event",
+	AvatarR2FolderMarket:      "market",
 }
 
 var avatarR2FolderFromString = map[string]AvatarR2Folder{
@@ -61,6 +65,7 @@ var avatarR2FolderFromString = map[string]AvatarR2Folder{
 	"leaderboard": AvatarR2FolderLeaderboard,
 	"arena":       AvatarR2FolderArena,
 	"event":       AvatarR2FolderEvent,
+	"market":      AvatarR2FolderMarket,
 }
 
 func (f AvatarR2Folder) String() string {
