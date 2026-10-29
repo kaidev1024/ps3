@@ -14,7 +14,7 @@ const (
 	SubjectR2FolderComment
 	SubjectR2FolderReply
 	SubjectR2FolderRating
-	SubjectR2FolderBroadcast
+	SubjectR2FolderShoutout
 )
 
 var AllSubjectR2Folder = []SubjectR2Folder{
@@ -22,7 +22,7 @@ var AllSubjectR2Folder = []SubjectR2Folder{
 	SubjectR2FolderComment,
 	SubjectR2FolderReply,
 	SubjectR2FolderRating,
-	SubjectR2FolderBroadcast,
+	SubjectR2FolderShoutout,
 }
 
 func (f SubjectR2Folder) IsValid() bool {
@@ -31,7 +31,7 @@ func (f SubjectR2Folder) IsValid() bool {
 		SubjectR2FolderComment,
 		SubjectR2FolderReply,
 		SubjectR2FolderRating,
-		SubjectR2FolderBroadcast:
+		SubjectR2FolderShoutout:
 		return true
 	}
 	return false
@@ -42,7 +42,7 @@ var subjectR2FolderToString = map[SubjectR2Folder]string{
 	SubjectR2FolderComment:   "comment",
 	SubjectR2FolderReply:     "reply",
 	SubjectR2FolderRating:    "rating",
-	SubjectR2FolderBroadcast: "broadcast",
+	SubjectR2FolderShoutout: "shoutout",
 }
 
 var subjectR2FolderFromString = map[string]SubjectR2Folder{
@@ -50,7 +50,7 @@ var subjectR2FolderFromString = map[string]SubjectR2Folder{
 	"comment":   SubjectR2FolderComment,
 	"reply":     SubjectR2FolderReply,
 	"rating":    SubjectR2FolderRating,
-	"broadcast": SubjectR2FolderBroadcast,
+	"shoutout": SubjectR2FolderShoutout,
 }
 
 func (f SubjectR2Folder) String() string {
