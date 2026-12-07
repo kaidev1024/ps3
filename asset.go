@@ -10,6 +10,20 @@ func GetLogoURL() string {
 	return assetsPublicURL + "/" + logoKey
 }
 
+// The feature icons the web app's promo card shows, kept under landing/ in
+// the assets bucket so email renders the same art the landing page does.
+// Named getters rather than one keyed by string: the set is fixed, and a
+// typo in a key is a broken image in a sent email, which nothing catches.
+func GetPingImageURL() string        { return landingImageURL("ping") }
+func GetTeamImageURL() string        { return landingImageURL("team") }
+func GetLeaderboardImageURL() string { return landingImageURL("leaderboard") }
+func GetEventImageURL() string       { return landingImageURL("event") }
+func GetMarketImageURL() string      { return landingImageURL("market") }
+
+func landingImageURL(name string) string {
+	return fmt.Sprintf("%s/landing/%s.png", assetsPublicURL, name)
+}
+
 func GetInterestImageURL(categoryType, interestType string) string {
 	return fmt.Sprintf("%s/interests/%s/%s.png", assetsPublicURL, categoryType, interestType)
 }
