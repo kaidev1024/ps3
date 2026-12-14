@@ -24,6 +24,33 @@ func landingImageURL(name string) string {
 	return fmt.Sprintf("%s/landing/%s.png", assetsPublicURL, name)
 }
 
+// landingNames is every file under landing/ in the assets bucket. GetSvgByName
+// refuses names outside this set so a typo surfaces as a missing icon at the
+// call site instead of a URL that 404s inside a sent email.
+var landingNames = map[string]bool{
+	"address":     true,
+	"arena":       true,
+	"city":        true,
+	"event":       true,
+	"game":        true,
+	"leaderboard": true,
+	"market":      true,
+	"ping":        true,
+	"post":        true,
+	"team":        true,
+	"time":        true,
+}
+
+// GetSvgByName returns the URL of a landing/ icon by its file base name
+// (e.g. "arena", "address", "time"), or the empty string for a name not in
+// the bucket.
+func GetSvgByName(name string) string {
+	if !landingNames[name] {
+		return ""
+	}
+	return landingImageURL(name)
+}
+
 func GetInterestImageURL(categoryType, interestType string) string {
 	return fmt.Sprintf("%s/interests/%s/%s.png", assetsPublicURL, categoryType, interestType)
 }
