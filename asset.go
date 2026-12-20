@@ -18,13 +18,13 @@ func GetLogoURL() string {
 // the assets bucket so email renders the same art the landing page does.
 // Named getters rather than one keyed by string: the set is fixed, and a
 // typo in a key is a broken image in a sent email, which nothing catches.
-func GetPingImageURL() string        { return iconImageURL("ping") }
-func GetTeamImageURL() string        { return iconImageURL("team") }
-func GetLeaderboardImageURL() string { return iconImageURL("leaderboard") }
-func GetEventImageURL() string       { return iconImageURL("event") }
-func GetMarketImageURL() string      { return iconImageURL("market") }
+func GetPingImageURL() string        { return buildIconURL("ping") }
+func GetTeamImageURL() string        { return buildIconURL("team") }
+func GetLeaderboardImageURL() string { return buildIconURL("leaderboard") }
+func GetEventImageURL() string       { return buildIconURL("event") }
+func GetMarketImageURL() string      { return buildIconURL("market") }
 
-func iconImageURL(name string) string {
+func buildIconURL(name string) string {
 	return fmt.Sprintf("%s/icons/%s.png", assetsPublicURL, name)
 }
 
@@ -52,7 +52,7 @@ func GetIconURL(name string) string {
 	if !iconNames.Has(name) {
 		return ""
 	}
-	return iconImageURL(name)
+	return buildIconURL(name)
 }
 
 func GetInterestImageURL(categoryType, interestType string) string {
