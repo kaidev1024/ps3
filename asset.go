@@ -1,6 +1,10 @@
 package ps3
 
-import "fmt"
+import (
+	"fmt"
+
+	"github.com/kaidev1024/pugo/puset"
+)
 
 const assetsPublicURL = "https://assets.buddiesnearby.com"
 
@@ -10,45 +14,45 @@ func GetLogoURL() string {
 	return assetsPublicURL + "/" + logoKey
 }
 
-// The feature icons the web app's promo card shows, kept under landing/ in
+// The feature icons the web app's promo card shows, kept under icons/ in
 // the assets bucket so email renders the same art the landing page does.
 // Named getters rather than one keyed by string: the set is fixed, and a
 // typo in a key is a broken image in a sent email, which nothing catches.
-func GetPingImageURL() string        { return landingImageURL("ping") }
-func GetTeamImageURL() string        { return landingImageURL("team") }
-func GetLeaderboardImageURL() string { return landingImageURL("leaderboard") }
-func GetEventImageURL() string       { return landingImageURL("event") }
-func GetMarketImageURL() string      { return landingImageURL("market") }
+func GetPingImageURL() string        { return iconImageURL("ping") }
+func GetTeamImageURL() string        { return iconImageURL("team") }
+func GetLeaderboardImageURL() string { return iconImageURL("leaderboard") }
+func GetEventImageURL() string       { return iconImageURL("event") }
+func GetMarketImageURL() string      { return iconImageURL("market") }
 
-func landingImageURL(name string) string {
-	return fmt.Sprintf("%s/landing/%s.png", assetsPublicURL, name)
+func iconImageURL(name string) string {
+	return fmt.Sprintf("%s/icons/%s.png", assetsPublicURL, name)
 }
 
-// landingNames is every file under landing/ in the assets bucket. GetSvgByName
+// iconNames is every file under icons/ in the assets bucket. GetIconURL
 // refuses names outside this set so a typo surfaces as a missing icon at the
 // call site instead of a URL that 404s inside a sent email.
-var landingNames = map[string]bool{
-	"address":     true,
-	"arena":       true,
-	"city":        true,
-	"event":       true,
-	"game":        true,
-	"leaderboard": true,
-	"market":      true,
-	"ping":        true,
-	"post":        true,
-	"team":        true,
-	"time":        true,
-}
+var iconNames = puset.New(
+	"address",
+	"arena",
+	"city",
+	"event",
+	"game",
+	"leaderboard",
+	"market",
+	"ping",
+	"post",
+	"team",
+	"time",
+)
 
-// GetSvgByName returns the URL of a landing/ icon by its file base name
+// GetIconURL returns the URL of an icons/ image by its file base name
 // (e.g. "arena", "address", "time"), or the empty string for a name not in
 // the bucket.
-func GetSvgByName(name string) string {
-	if !landingNames[name] {
+func GetIconURL(name string) string {
+	if !iconNames.Has(name) {
 		return ""
 	}
-	return landingImageURL(name)
+	return iconImageURL(name)
 }
 
 func GetInterestImageURL(categoryType, interestType string) string {

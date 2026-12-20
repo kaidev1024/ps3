@@ -7,7 +7,7 @@ require (
 	github.com/aws/aws-sdk-go-v2/config v1.29.14
 	github.com/aws/aws-sdk-go-v2/credentials v1.17.67
 	github.com/aws/aws-sdk-go-v2/service/s3 v1.80.0
-	github.com/google/uuid v1.6.0
+	github.com/kaidev1024/pugo v1.18.0
 )
 
 require (
