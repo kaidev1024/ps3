@@ -12,7 +12,7 @@ import (
 
 // DownloadImageFromR2 fetches an image from R2 storage.
 func downloadImageFromR2(ctx context.Context, key, bucketName string) ([]byte, error) {
-	resp, err := c.GetObject(ctx, &s3.GetObjectInput{
+	resp, err := s3c.GetObject(ctx, &s3.GetObjectInput{
 		Bucket: aws.String(bucketName),
 		Key:    aws.String(key),
 	})
@@ -30,7 +30,7 @@ func downloadImageFromR2(ctx context.Context, key, bucketName string) ([]byte, e
 
 // UploadImageToR2 uploads image bytes directly to R2.
 func uploadImageToR2(ctx context.Context, key, bucketName string, data []byte) error {
-	_, err := c.PutObject(ctx, &s3.PutObjectInput{
+	_, err := s3c.PutObject(ctx, &s3.PutObjectInput{
 		Bucket:      aws.String(bucketName),
 		Key:         aws.String(key),
 		Body:        bytes.NewReader(data),

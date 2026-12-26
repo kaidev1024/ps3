@@ -38,18 +38,18 @@ func (f SubjectR2Folder) IsValid() bool {
 }
 
 var subjectR2FolderToString = map[SubjectR2Folder]string{
-	SubjectR2FolderPost:      "post",
-	SubjectR2FolderComment:   "comment",
-	SubjectR2FolderReply:     "reply",
-	SubjectR2FolderRating:    "rating",
+	SubjectR2FolderPost:     "post",
+	SubjectR2FolderComment:  "comment",
+	SubjectR2FolderReply:    "reply",
+	SubjectR2FolderRating:   "rating",
 	SubjectR2FolderShoutout: "shoutout",
 }
 
 var subjectR2FolderFromString = map[string]SubjectR2Folder{
-	"post":      SubjectR2FolderPost,
-	"comment":   SubjectR2FolderComment,
-	"reply":     SubjectR2FolderReply,
-	"rating":    SubjectR2FolderRating,
+	"post":     SubjectR2FolderPost,
+	"comment":  SubjectR2FolderComment,
+	"reply":    SubjectR2FolderReply,
+	"rating":   SubjectR2FolderRating,
 	"shoutout": SubjectR2FolderShoutout,
 }
 

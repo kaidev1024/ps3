@@ -12,7 +12,7 @@ import (
 	"github.com/aws/aws-sdk-go-v2/service/s3"
 )
 
-var c *s3.Client
+var s3c *s3.Client
 
 func Init(accessKeyID, secretAccessKey, accountID string) {
 	endpoint := fmt.Sprintf("https://%s.r2.cloudflarestorage.com", accountID)
@@ -23,14 +23,14 @@ func Init(accessKeyID, secretAccessKey, accountID string) {
 	if err != nil {
 		panic(err)
 	}
-	c = s3.NewFromConfig(cfg, func(o *s3.Options) {
+	s3c = s3.NewFromConfig(cfg, func(o *s3.Options) {
 		o.BaseEndpoint = aws.String(endpoint)
 	})
 	log.Println("r2 client initialized")
 }
 
 func presignUpload(key, bucketName string) (string, error) {
-	presigner := s3.NewPresignClient(c)
+	presigner := s3.NewPresignClient(s3c)
 	result, err := presigner.PresignPutObject(context.Background(),
 		&s3.PutObjectInput{
 			Bucket:      &bucketName,
